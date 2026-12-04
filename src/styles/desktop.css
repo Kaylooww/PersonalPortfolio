@@ -45,6 +45,22 @@
 .dock-tooltip { position:absolute; bottom:calc(100% + 12px); padding:5px 9px; border:1px solid var(--border); border-radius:6px; background:var(--base); color:var(--text); font-size:11px; white-space:nowrap; opacity:0; transform:translateY(3px); transition:opacity .14s ease,transform .14s ease; pointer-events:none; }
 .dock a:is(:hover,:focus-visible) .dock-tooltip { opacity:1; transform:none; }.mobile-nav { display:none; }
 .desktop-review { position:fixed; right:12px; bottom:12px; z-index:3; width:min(360px,calc(100% - 24px)); box-shadow:0 12px 40px #0009; }
+/* Startup sequence: 2s timeline from the Figma boot study, then a short fade to the desktop. */
+.boot { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; overflow:hidden; color:var(--text); background:var(--ink); animation:boot-out .3s ease 2s forwards; }
+.boot[open] { display:grid; place-content:center; justify-items:center; padding-bottom:11vh; }.boot::backdrop { background:var(--ink); }
+.boot-horizon { position:absolute; inset:0; z-index:-1; background:#111623 center 52% / cover; animation:boot-horizon 2s ease-in-out both; }
+.boot-horizon::after { content:''; position:absolute; inset:0; background:#080a10b0; }
+.boot-mark { width:58px; height:51px; fill:#d4ceff; animation:boot-fade 2s ease-in-out both; }
+.boot-status { margin-top:47px; font:500 26px var(--heading); }
+.boot-progress { width:260px; height:4px; margin-top:40px; border-radius:4px; background:#ffffff24; overflow:hidden; }
+.boot-progress span { display:block; height:100%; border-radius:inherit; background:#d1caff; transform-origin:left; animation:boot-progress 2s ease-in-out both; }
+.boot-skip { position:absolute; right:clamp(16px,7.4vw,107px); bottom:clamp(16px,6vh,54px); min-height:42px; }
+/* The review card moves left so it never covers Skip. */
+.boot .desktop-review { right:auto; left:12px; }
+@keyframes boot-horizon { 0%,14% { opacity:.04; } 64%,100% { opacity:1; } }
+@keyframes boot-fade { 0% { opacity:0; } 16%,100% { opacity:1; } }
+@keyframes boot-progress { 0% { transform:scaleX(.03); } 32.5% { transform:scaleX(.3); } 80%,100% { transform:scaleX(1); } }
+@keyframes boot-out { to { opacity:0; } }
 @media (max-width:850px) {
   .desktop { grid-template-rows:48px 1fr auto; }.widgets,.dock,.menu-name { display:none; }.landscape { background-position:53% center; }
   .workspace { display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; gap:35px; padding:36px 16px 24px; }

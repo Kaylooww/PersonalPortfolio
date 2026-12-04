@@ -44,7 +44,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/01-desktop/PHASE.md. Implement only P01-02 (Window movement and restore). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P01-03 · Skippable startup sequence
+### [x] P01-03 · Skippable startup sequence
 
 Surface: `boot`
 
