@@ -3,7 +3,9 @@ import { ArrowLeft, ArrowRight, Box, RotateCcw } from 'lucide-react'
 import { asset } from '../../content/sections'
 import type { Viewer } from './createViewer'
 
-export function CorePreview() {
+// Defaults show the Astra Core; About Me passes its own sculpture.
+export function CorePreview({ model = 'models/astra-core.glb', poster = 'art/astra-core.webp', name = 'Astra Core',
+  alt = 'A lavender faceted cube with a bright inner crystal and a tilted silver orbit.', className = '' }) {
   const [requested, setRequested] = useState(() =>
     matchMedia('(min-width: 851px) and (prefers-reduced-motion: no-preference)').matches)
   const [status, setStatus] = useState<'poster' | 'loading' | 'ready' | 'error'>('poster')
@@ -24,7 +26,7 @@ export function CorePreview() {
     element.addEventListener('webglcontextlost', lost)
     void import('./createViewer').then(async ({ createViewer }) => {
       if (abort.signal.aborted) return
-      handle = await createViewer(element, asset('models/astra-core.glb'), abort.signal)
+      handle = await createViewer(element, asset(model), abort.signal)
       if (abort.signal.aborted) { handle.dispose(); return }
       viewer.current = handle
       setStatus('ready')
@@ -38,14 +40,13 @@ export function CorePreview() {
   }, [requested, attempt])
 
   const ready = status === 'ready'
-  return <figure className="core-preview" data-viewer-state={status}>
+  return <figure className={'core-preview ' + className} data-viewer-state={status}>
     <div className="model-stage">
-      {!ready && <img className="model-poster" src={asset('art/astra-core.webp')}
-        alt="A lavender faceted cube with a bright inner crystal and a tilted silver orbit." />}
+      {!ready && <img className="model-poster" src={asset(poster)} alt={alt} />}
       {requested && <canvas ref={canvas} key={attempt} className={ready ? 'live' : ''}
-        role="img" aria-label="Interactive Astra Core 3D model. Drag or use the rotation buttons." />}
+        role="img" aria-label={'Interactive ' + name + ' 3D model. Drag or use the rotation buttons.'} />}
     </div>
-    <figcaption><div><strong>Astra Core</strong><span role="status">
+    <figcaption><div><strong>{name}</strong><span role="status">
       {ready ? 'Drag to rotate' : status === 'loading' ? 'Loading model…' :
         status === 'error' ? 'Still preview · 3D unavailable' : 'Still preview'}
     </span></div>

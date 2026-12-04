@@ -4,7 +4,7 @@ Build the first portfolio content windows one at a time.
 
 Each task owns one review slot. Implement only the ID in the current prompt. Check its heading after its acceptance check passes, report the review link, then stop. The running review index reads these headings directly.
 
-### [ ] P02-01 · About Me and profile sculpture
+### [x] P02-01 · About Me and profile sculpture
 
 Surface: `about`
 

@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowRight, Box, FileText, FolderOpen } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Box, FolderOpen } from 'lucide-react'
 import { apps, titles, type Surface } from '../content/sections'
 import { tasks, type Task } from '../content/tasks'
 import { CorePreview } from './skills/CorePreview'
+import { About } from './about/About'
 
 const subtitles: Partial<Record<Surface, string>> = {
   about: 'Profile', projects: 'Project explorer', 'project-detail': 'Project explorer',
@@ -20,13 +21,13 @@ export function TaskSlot({ task }: { task: Task }) {
 
 export function Section({ surface, selected }: { surface: Surface; selected?: Task }) {
   const pending = tasks.filter(t => t.surface === surface && !t.id.startsWith('P00-'))
+  const heading = <header className="section-heading">
+    <p className="eyebrow">{subtitles[surface]}</p>
+    <h2>{surface === 'experience' ? 'My Journey' : surface === 'skills' ? 'My Skill Set' : titles[surface]}</h2>
+  </header>
   return <>
-    <header className="section-heading">
-      <p className="eyebrow">{subtitles[surface]}</p>
-      <h2>{surface === 'experience' ? 'My Journey' : surface === 'skills' ? 'My Skill Set' : titles[surface]}</h2>
-    </header>
+    {surface === 'about' ? <About>{heading}</About> : heading}
     {surface === 'skills' && <CorePreview />}
-    {surface === 'about' && <div className="content-placeholder"><FileText /><span>[ABOUT ME]</span></div>}
     {surface === 'projects' && <a className="project-placeholder" href="#project-detail"><FolderOpen />
       <span><strong>[PROJECT NAME]</strong><small>[PROJECT DESCRIPTION]</small></span><ArrowRight /></a>}
     {surface === 'project-detail' && <><a className="back-link" href="#projects"><ArrowLeft size={15} />Projects</a>

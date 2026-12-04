@@ -27,3 +27,7 @@ python3 tools/make-core.py
 Python is only needed to regenerate this mesh. The web app runs using Node for development and plain static files after building. If replacing the GLB, update the poster and alt text to match. The starter loader expects standard geometry and materials, with embedded buffers and no external textures or mesh-compression decoders.
 
 P03-01 adds selectable technology satellites and an equivalent HTML list around this core. P02-01 owns the separate About Me sculpture. Keep those later tasks independent.
+
+## About Me sculpture (P02-01)
+
+`public/models/profile-sculpture.glb` is an original five-band lavender ribbon from `tools/make-sculpture.py` (`python3 tools/make-sculpture.py`). `public/art/profile-sculpture.webp` is its still, rendered from the loaded model. About Me shows it through the same `CorePreview` viewer with its own model, still and alt text, so the still-first rules above apply unchanged. Regenerate the still whenever the mesh changes.
