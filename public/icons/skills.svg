@@ -1,0 +1,22 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 31L24 21L44 31L24 41L4 31Z" fill="url(#paint0_linear_13_9882)" stroke-width="0.8" stroke-linejoin="round" stroke="#E1DDFA" stroke-opacity="0.8"/>
+<path d="M4 24L24 14L44 24L24 34L4 24Z" fill="url(#paint1_linear_13_9882)" stroke-width="0.8" stroke-linejoin="round" stroke="#E1DDFA" stroke-opacity="0.8"/>
+<path d="M4 17L24 7L44 17L24 27L4 17Z" fill="url(#paint2_linear_13_9882)" stroke-width="0.8" stroke-linejoin="round" stroke="#E1DDFA" stroke-opacity="0.8"/>
+<defs>
+<linearGradient id="paint0_linear_13_9882" x1="4" y1="21" x2="9.88235" y2="44.5294" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ACA8E6"/>
+<stop offset="1" stop-color="#444E86"/>
+</linearGradient>
+<linearGradient id="paint1_linear_13_9882" x1="12" y1="14" x2="17.8824" y2="37.5294" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E1DCFF"/>
+<stop offset="0.25" stop-color="#ADAADD"/>
+<stop offset="0.68" stop-color="#838BC7"/>
+<stop offset="1" stop-color="#737AAE"/>
+</linearGradient>
+<linearGradient id="paint2_linear_13_9882" x1="4" y1="7" x2="14.274" y2="34.3973" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5F0FF"/>
+<stop offset="0.6" stop-color="#BFBDDC"/>
+<stop offset="1" stop-color="#878DB7"/>
+</linearGradient>
+</defs>
+</svg>
