@@ -24,7 +24,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/01-desktop/PHASE.md. Implement only P01-01 (Desktop identity and dock polish). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P01-02 · Window movement and restore
+### [x] P01-02 · Window movement and restore
 
 Surface: `projects`
 
