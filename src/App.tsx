@@ -16,7 +16,7 @@ export function App() {
   const selected = hash.startsWith('review/') ? taskById.get(hash.slice(7)) : undefined
   const surface = selected?.surface ?? (isSurface(hash) ? hash : hash.startsWith('review/') ? 'review' : 'home')
   return <>
-    <Desktop />
+    <Desktop surface={surface} />
     {surface === 'home' && selected && <aside className="desktop-review"><ReviewStrip task={selected} /></aside>}
     {surface !== 'home' && <PortfolioWindow title={surface} closeTo={selected ? '#review' : '#home'}>
       {selected && <ReviewStrip task={selected} />}

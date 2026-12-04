@@ -4,7 +4,7 @@ Turn the inspection shell into the desktop and boot flow shown in Figma.
 
 Each task owns one review slot. Implement only the ID in the current prompt. Check its heading after its acceptance check passes, report the review link, then stop. The running review index reads these headings directly.
 
-### [ ] P01-01 · Desktop identity and dock polish
+### [x] P01-01 · Desktop identity and dock polish
 
 Surface: `home`
 
