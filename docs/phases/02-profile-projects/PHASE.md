@@ -24,7 +24,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/02-profile-projects/PHASE.md. Implement only P02-01 (About Me and profile sculpture). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P02-02 · Project cards and featured list
+### [x] P02-02 · Project cards and featured list
 
 Surface: `projects`
 
