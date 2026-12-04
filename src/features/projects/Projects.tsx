@@ -1,7 +1,11 @@
-import { useState } from 'react'
-import { ArrowUpRight, FolderOpen, ImageOff } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { ArrowUpRight, FolderOpen, ImageOff, Search, X } from 'lucide-react'
 import { asset } from '../../content/sections'
 import { projects, type Project } from '../../content/projects'
+
+const featured = projects.filter(project => project.featured)
+const categories = [...new Set(projects.map(project => project.category))]
+const initial = featured.length ? 'featured' : 'all'
 
 function ProjectCard({ project }: { project: Project }) {
   return <a className="project-card" href="#project-detail" data-project={project.id}>
@@ -14,18 +18,35 @@ function ProjectCard({ project }: { project: Project }) {
   </a>
 }
 
-export function Projects() {
-  const featured = projects.filter(project => project.featured)
-  const [list, setList] = useState<'featured' | 'all'>(featured.length ? 'featured' : 'all')
-  const shown = list === 'featured' ? featured : projects
+export function Projects({ children }: { children: ReactNode }) {
+  const [list, setList] = useState<string>(initial)   // 'featured', 'all' or a category
+  const [query, setQuery] = useState('')
+  const term = query.trim().toLowerCase()
+  const inList = list === 'featured' ? featured : list === 'all' ? projects : projects.filter(project => project.category === list)
+  const shown = inList.filter(project => [project.title, project.description, project.category, ...project.tags]
+    .some(text => text.toLowerCase().includes(term)))
+  const filtered = term !== '' || list !== initial
+  const reset = () => { setQuery(''); setList(initial) }
+  const where = list === 'featured' ? 'featured projects' : list === 'all' ? 'projects' : `${list} projects`
   return <div className="projects">
-    <div className="project-lists" role="group" aria-label="Project list">
-      {([['featured', 'Featured'], ['all', 'All Projects']] as const).map(([id, label]) =>
-        <button key={id} aria-pressed={list === id} onClick={() => setList(id)}>{label}</button>)}
+    <div className="projects-head">{children}
+      <label className="project-search"><Search size={17} strokeWidth={1.75} aria-hidden="true" />
+        <input type="search" placeholder="Search projects…" aria-label="Search projects" value={query}
+          onChange={event => setQuery(event.target.value)}
+          // Escape clears a typed search first instead of closing the window.
+          onKeyDown={event => { if (event.key === 'Escape' && query) { event.preventDefault(); setQuery('') } }} />
+      </label>
     </div>
+    <div className="project-lists" role="group" aria-label="Project filters">
+      {[['featured', 'Featured'], ['all', 'All Projects'], ...categories.map(category => [category, category])].map(([id, label]) =>
+        <button key={id} aria-pressed={list === id} onClick={() => setList(id)}>{label}</button>)}
+      {filtered && <button className="project-reset" onClick={reset}><X size={14} />Clear filters</button>}
+    </div>
+    <p className="visually-hidden" role="status">{shown.length} {shown.length === 1 ? 'project' : 'projects'} shown</p>
     {shown.length ? <div className="project-grid">{shown.map(project => <ProjectCard key={project.id} project={project} />)}</div>
       : <div className="project-empty"><FolderOpen strokeWidth={1.5} />
-        <p>{projects.length ? 'No featured projects yet.' : 'Projects are on their way. Check back soon.'}</p>
-        {projects.length > 0 && <button className="outline-button" onClick={() => setList('all')}>Show all projects</button>}</div>}
+        <p>{!projects.length ? 'Projects are on their way. Check back soon.'
+          : term ? `No ${where} match “${query.trim()}”.` : 'No featured projects yet.'}</p>
+        {projects.length > 0 && <button className="outline-button" onClick={reset}>{term ? 'Clear filters' : 'Show all projects'}</button>}</div>}
   </div>
 }

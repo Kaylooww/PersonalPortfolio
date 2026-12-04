@@ -44,7 +44,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/02-profile-projects/PHASE.md. Implement only P02-02 (Project cards and featured list). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P02-03 · Project search and categories
+### [x] P02-03 · Project search and categories
 
 Surface: `projects`
 
