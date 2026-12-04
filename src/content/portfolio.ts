@@ -7,8 +7,13 @@ export const profile = {
   focus: '[TECHNICAL FOCUS]',
   technology: '[TECHNOLOGY]',
   featuredProject: '[PROJECT NAME]',
+  about: '[ABOUT ME]',
+  education: '[EDUCATION]',
+  interests: '[INTERESTS]',
+  philosophy: '[DEVELOPMENT PHILOSOPHY]',
   email: '',
   github: '',
   linkedIn: '',
+  // A file placed under public/, for example 'resume.pdf'. Empty hides the download.
   resume: '',
 }
