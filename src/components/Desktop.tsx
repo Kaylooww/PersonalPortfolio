@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Box, ChevronsLeftRight, CircleUserRound, Github,
-  Home, Layers3, Menu, Play, Search, Send, Settings, SquareTerminal, VolumeX } from 'lucide-react'
-import { apps, asset } from '../content/sections'
+import { ArrowUpRight, Folder, FolderCode, Github, Layers3, Menu, Play, Search, Send, Settings,
+  SquareTerminal, VolumeX, Home, ChevronsLeftRight } from 'lucide-react'
+import { apps, asset, type Surface } from '../content/sections'
 import { profile } from '../content/portfolio'
 
+const Mark = (_: { strokeWidth?: number }) => <img src={asset('icons/astra.svg')} alt="" />
+// [label, surface it opens, icon]; GitHub falls back to Contact until a profile URL is set.
 const dock = [
-  ['Home', '#home', Home], ['About Me', '#about', CircleUserRound], ['Projects', '#projects', ChevronsLeftRight],
-  ['Skills', '#skills', Layers3], ['Terminal', '#terminal', SquareTerminal],
-  ['GitHub', profile.github || '#contact', Github], ['Contact', '#contact', Send], ['Settings', '#settings', Settings],
+  ['Home', 'home', Mark], ['About Me', 'about', Folder], ['Projects', 'projects', FolderCode],
+  ['Skills', 'skills', Layers3], ['Terminal', 'terminal', SquareTerminal], ['GitHub', 'github', Github],
+  ['Contact', 'contact', Send], ['Settings', 'settings', Settings],
 ] as const
 
 function Clock() {
@@ -19,11 +21,11 @@ function Clock() {
   return <time dateTime={now.toISOString()}>{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time>
 }
 
-export function Desktop() {
+export function Desktop({ surface }: { surface: Surface }) {
   return <main className="desktop" id="desktop">
     <div className="landscape" style={{ backgroundImage: 'url(' + asset('art/lacuna-dawn.webp') + ')' }} />
     <header className="menubar">
-      <a className="brand" href="#home"><img src={asset('icons/astra.svg')} alt="" />AstraOS</a>
+      <a className="brand" href="#home"><Mark />AstraOS</a>
       <span className="menu-name">Desktop</span>
       <nav aria-label="System controls">
         <a className="utility" href="#command-palette" aria-label="Open command palette"><Search /></a>
@@ -51,13 +53,16 @@ export function Desktop() {
           <small><i />{profile.availability}</small></div></a>
         <section className="widget focus-widget"><h2>Current focus</h2><strong>{profile.focus}</strong><span>{profile.technology}</span></section>
         <a className="widget feature-widget" href="#project-detail"><h2>Featured project <ArrowUpRight size={13} /></h2>
-          <div><Box size={26} strokeWidth={1.3}/><strong>{profile.featuredProject}</strong><ArrowDownRight size={15} /></div></a>
+          <div><span className="feature-ring" /><p><strong>{profile.featuredProject}</strong>
+            <small>View project <ArrowUpRight size={12} /></small></p></div></a>
       </aside>
     </div>
 
-    <nav className="dock" aria-label="Application dock">{dock.map(([name, href, Icon]) =>
-      <a href={href} aria-label={name === 'GitHub' && !profile.github ? 'GitHub contact details' : name} key={name}>
-        <span className="dock-tooltip">{name}</span><Icon strokeWidth={1.6} /></a>)}</nav>
+    <nav className="dock" aria-label="Application dock">{dock.map(([name, id, Icon]) =>
+      <a href={id === 'github' ? profile.github || '#contact' : '#' + id} key={name}
+        aria-label={id === 'github' && !profile.github ? 'GitHub contact details' : name}
+        aria-current={id === surface ? 'page' : undefined}>
+        <span className="dock-tooltip" aria-hidden="true">{name}</span><Icon strokeWidth={1.6} /></a>)}</nav>
     <nav className="mobile-nav" aria-label="Mobile navigation"><a href="#home"><Home />Home</a>
       <a href="#projects"><ChevronsLeftRight />Projects</a><a href="#quick-view"><Menu />Quick View</a></nav>
   </main>
