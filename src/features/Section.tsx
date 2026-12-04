@@ -1,8 +1,9 @@
-import { ArrowLeft, ArrowRight, Box, FolderOpen } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Box } from 'lucide-react'
 import { apps, titles, type Surface } from '../content/sections'
 import { tasks, type Task } from '../content/tasks'
 import { CorePreview } from './skills/CorePreview'
 import { About } from './about/About'
+import { Projects } from './projects/Projects'
 
 const subtitles: Partial<Record<Surface, string>> = {
   about: 'Profile', projects: 'Project explorer', 'project-detail': 'Project explorer',
@@ -28,8 +29,7 @@ export function Section({ surface, selected }: { surface: Surface; selected?: Ta
   return <>
     {surface === 'about' ? <About>{heading}</About> : heading}
     {surface === 'skills' && <CorePreview />}
-    {surface === 'projects' && <a className="project-placeholder" href="#project-detail"><FolderOpen />
-      <span><strong>[PROJECT NAME]</strong><small>[PROJECT DESCRIPTION]</small></span><ArrowRight /></a>}
+    {surface === 'projects' && <Projects />}
     {surface === 'project-detail' && <><a className="back-link" href="#projects"><ArrowLeft size={15} />Projects</a>
       <div className="content-placeholder"><Box /><span>[PROJECT SCREENSHOT] / [PROJECT VIDEO]</span></div></>}
     {surface === 'quick-view' && <nav className="quick-outline" aria-label="Portfolio outline">
