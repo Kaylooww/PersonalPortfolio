@@ -6,7 +6,7 @@ export const apps = [
 export const titles = {
   home: 'Desktop',
   about: 'About Me', projects: 'Projects', skills: 'Skills', experience: 'Experience',
-  achievements: 'Achievements', contact: 'Contact', 'project-detail': 'Project details',
+  achievements: 'Achievements', contact: 'Contact', 'project-detail': 'Projects',
   'quick-view': 'Quick View', terminal: 'Terminal', 'command-palette': 'Command Palette',
   settings: 'Settings', boot: 'Startup', 'review-checks': 'Release checks', review: 'Task review',
 } as const

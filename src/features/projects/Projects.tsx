@@ -1,14 +1,15 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, FolderOpen, ImageOff, Search, X } from 'lucide-react'
 import { asset } from '../../content/sections'
 import { projects, type Project } from '../../content/projects'
+import { ProjectDetail } from './ProjectDetail'
 
 const featured = projects.filter(project => project.featured)
 const categories = [...new Set(projects.map(project => project.category))]
 const initial = featured.length ? 'featured' : 'all'
 
 function ProjectCard({ project }: { project: Project }) {
-  return <a className="project-card" href="#project-detail" data-project={project.id}>
+  return <a className="project-card" href={'#project-detail/' + project.id} data-project={project.id}>
     <div className="project-media">{project.image
       ? <img src={asset(project.image)} alt={project.imageAlt ?? ''} loading="lazy" />
       : <span><ImageOff size={22} strokeWidth={1.5} />No preview yet</span>}</div>
@@ -18,7 +19,8 @@ function ProjectCard({ project }: { project: Project }) {
   </a>
 }
 
-export function Projects({ children }: { children: ReactNode }) {
+// `open` is undefined for the explorer, a project id for its details, or '' for the first featured project.
+export function Projects({ open, children }: { open?: string; children: ReactNode }) {
   const [list, setList] = useState<string>(initial)   // 'featured', 'all' or a category
   const [query, setQuery] = useState('')
   const term = query.trim().toLowerCase()
@@ -28,6 +30,16 @@ export function Projects({ children }: { children: ReactNode }) {
   const filtered = term !== '' || list !== initial
   const reset = () => { setQuery(''); setList(initial) }
   const where = list === 'featured' ? 'featured projects' : list === 'all' ? 'projects' : `${list} projects`
+  const detail = open === undefined ? undefined : open ? projects.find(project => project.id === open) : featured[0] ?? projects[0]
+  const lastOpened = useRef<string>(undefined)
+  useEffect(() => {
+    const id = lastOpened.current
+    lastOpened.current = detail?.id
+    // Back from a project: refocus its card once the window has focused its own body.
+    if (open === undefined && id) requestAnimationFrame(() =>
+      document.querySelector<HTMLElement>(`.project-card[data-project="${CSS.escape(id)}"]`)?.focus())
+  }, [open])
+  if (open !== undefined) return <ProjectDetail key={detail?.id} project={detail} />
   return <div className="projects">
     <div className="projects-head">{children}
       <label className="project-search"><Search size={17} strokeWidth={1.75} aria-hidden="true" />
