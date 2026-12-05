@@ -28,6 +28,12 @@ Python is only needed to regenerate this mesh. The web app runs using Node for d
 
 P03-01 adds selectable technology satellites and an equivalent HTML list around this core. P02-01 owns the separate About Me sculpture. Keep those later tasks independent.
 
+## Skills orbit (P03-01)
+
+Skills passes its technologies from `src/content/skills.ts` to the same viewer. In orbit mode the camera stands farther back and lower, and three flat rings (radii 2.4, 4.4 and 5.6, clear of the core's collar) surround the unchanged Astra Core. Each technology is a sprite tile drawn on a canvas with its `icon` glyph, at a constant on-screen size like the Figma tiles. Tiles spread around the front of the rings and leave the area behind the core empty. A click that does not drag selects a tile. Tiles outside the chosen category are dimmed and ignore the pointer. The view still renders only on change; the tiles move only when the visitor orbits the camera.
+
+The category chips, the grouped HTML list and the tiles share one selection and one detail line, so the still image, reduced motion and failed WebGL all keep the full list.
+
 ## About Me sculpture (P02-01)
 
 `public/models/profile-sculpture.glb` is an original five-band lavender ribbon from `tools/make-sculpture.py` (`python3 tools/make-sculpture.py`). `public/art/profile-sculpture.webp` is its still, rendered from the loaded model. About Me shows it through the same `CorePreview` viewer with its own model, still and alt text, so the still-first rules above apply unchanged. Regenerate the still whenever the mesh changes.

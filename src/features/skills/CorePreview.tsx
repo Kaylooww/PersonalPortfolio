@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Box, RotateCcw } from 'lucide-react'
 import { asset } from '../../content/sections'
-import type { Viewer } from './createViewer'
+import type { Orbit, Viewer } from './createViewer'
 
-// Defaults show the Astra Core; About Me passes its own sculpture.
+// Defaults show the Astra Core; About Me passes its own sculpture. Skills adds selectable orbit nodes.
 export function CorePreview({ model = 'models/astra-core.glb', poster = 'art/astra-core.webp', name = 'Astra Core',
-  alt = 'A lavender faceted cube with a bright inner crystal and a tilted silver orbit.', className = '' }) {
+  alt = 'A lavender faceted cube with a bright inner crystal and a tilted silver orbit.', className = '', orbit }: {
+  model?: string; poster?: string; name?: string; alt?: string; className?: string
+  orbit?: Orbit & { selected: string | null; active: string[] }
+}) {
   const [requested, setRequested] = useState(() =>
     matchMedia('(min-width: 851px) and (prefers-reduced-motion: no-preference)').matches)
   const [status, setStatus] = useState<'poster' | 'loading' | 'ready' | 'error'>('poster')
   const [attempt, setAttempt] = useState(0)
   const canvas = useRef<HTMLCanvasElement>(null)
   const viewer = useRef<Viewer | null>(null)
+  const select = useRef(orbit?.onSelect)
+  select.current = orbit?.onSelect
 
   useEffect(() => {
     if (!requested || !canvas.current) return
@@ -26,7 +31,8 @@ export function CorePreview({ model = 'models/astra-core.glb', poster = 'art/ast
     element.addEventListener('webglcontextlost', lost)
     void import('./createViewer').then(async ({ createViewer }) => {
       if (abort.signal.aborted) return
-      handle = await createViewer(element, asset(model), abort.signal)
+      handle = await createViewer(element, asset(model), abort.signal,
+        orbit && { nodes: orbit.nodes, onSelect: id => select.current?.(id) })
       if (abort.signal.aborted) { handle.dispose(); return }
       viewer.current = handle
       setStatus('ready')
@@ -39,12 +45,18 @@ export function CorePreview({ model = 'models/astra-core.glb', poster = 'art/ast
     }
   }, [requested, attempt])
 
+  const active = JSON.stringify(orbit?.active)
+  useEffect(() => {
+    if (status === 'ready' && orbit) viewer.current?.highlight(orbit.selected, orbit.active)
+  }, [status, orbit?.selected, active])
+
   const ready = status === 'ready'
   return <figure className={'core-preview ' + className} data-viewer-state={status}>
     <div className="model-stage">
       {!ready && <img className="model-poster" src={asset(poster)} alt={alt} />}
       {requested && <canvas ref={canvas} key={attempt} className={ready ? 'live' : ''}
-        role="img" aria-label={'Interactive ' + name + ' 3D model. Drag or use the rotation buttons.'} />}
+        role="img" aria-label={'Interactive ' + name + ' 3D model. Drag or use the rotation buttons.'
+          + (orbit ? ' Every orbiting technology is also listed below.' : '')} />}
     </div>
     <figcaption><div><strong>{name}</strong><span role="status">
       {ready ? 'Drag to rotate' : status === 'loading' ? 'Loading model…' :
