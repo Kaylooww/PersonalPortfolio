@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Box } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { apps, titles, type Surface } from '../content/sections'
 import { tasks, type Task } from '../content/tasks'
 import { CorePreview } from './skills/CorePreview'
@@ -20,17 +20,17 @@ export function TaskSlot({ task }: { task: Task }) {
   </article>
 }
 
-export function Section({ surface, selected }: { surface: Surface; selected?: Task }) {
+export function Section({ surface, selected, project }: { surface: Surface; selected?: Task; project?: string }) {
   const pending = tasks.filter(t => t.surface === surface && !t.id.startsWith('P00-'))
   const heading = <header className="section-heading">
     <p className="eyebrow">{subtitles[surface]}</p>
     <h2>{surface === 'experience' ? 'My Journey' : surface === 'skills' ? 'My Skill Set' : titles[surface]}</h2>
   </header>
   return <>
-    {surface === 'about' ? <About>{heading}</About> : surface === 'projects' ? <Projects>{heading}</Projects> : heading}
+    {surface === 'about' ? <About>{heading}</About> : surface === 'projects' || surface === 'project-detail'
+      // One Projects instance serves both views, so Back finds the explorer as it was left.
+      ? <Projects open={surface === 'project-detail' ? project ?? '' : undefined}>{heading}</Projects> : heading}
     {surface === 'skills' && <CorePreview />}
-    {surface === 'project-detail' && <><a className="back-link" href="#projects"><ArrowLeft size={15} />Projects</a>
-      <div className="content-placeholder"><Box /><span>[PROJECT SCREENSHOT] / [PROJECT VIDEO]</span></div></>}
     {surface === 'quick-view' && <nav className="quick-outline" aria-label="Portfolio outline">
       {apps.map(([id, name]) => <a key={id} href={'#' + id}>{name}<ArrowRight size={15} /></a>)}</nav>}
     <div className="slot-list">{pending.map(task => <div key={task.id} className={selected?.id === task.id ? 'selected-slot' : ''}>
