@@ -4,7 +4,7 @@ Complete each remaining portfolio section independently.
 
 Each task owns one review slot. Implement only the ID in the current prompt. Check its heading after its acceptance check passes, report the review link, then stop. The running review index reads these headings directly.
 
-### [ ] P03-01 · Selectable 3D skills orbit
+### [x] P03-01 · Selectable 3D skills orbit
 
 Surface: `skills`
 

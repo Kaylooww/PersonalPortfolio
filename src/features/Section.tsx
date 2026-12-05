@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { apps, titles, type Surface } from '../content/sections'
 import { tasks, type Task } from '../content/tasks'
-import { CorePreview } from './skills/CorePreview'
+import { Skills } from './skills/Skills'
 import { About } from './about/About'
 import { Projects } from './projects/Projects'
 
@@ -30,7 +30,7 @@ export function Section({ surface, selected, project }: { surface: Surface; sele
     {surface === 'about' ? <About>{heading}</About> : surface === 'projects' || surface === 'project-detail'
       // One Projects instance serves both views, so Back finds the explorer as it was left.
       ? <Projects open={surface === 'project-detail' ? project ?? '' : undefined}>{heading}</Projects> : heading}
-    {surface === 'skills' && <CorePreview />}
+    {surface === 'skills' && <Skills />}
     {surface === 'quick-view' && <nav className="quick-outline" aria-label="Portfolio outline">
       {apps.map(([id, name]) => <a key={id} href={'#' + id}>{name}<ArrowRight size={15} /></a>)}</nav>}
     <div className="slot-list">{pending.map(task => <div key={task.id} className={selected?.id === task.id ? 'selected-slot' : ''}>
