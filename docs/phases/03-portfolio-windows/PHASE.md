@@ -24,7 +24,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/03-portfolio-windows/PHASE.md. Implement only P03-01 (Selectable 3D skills orbit). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P03-02 · Experience and education timeline
+### [x] P03-02 · Experience and education timeline
 
 Surface: `experience`
 

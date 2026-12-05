@@ -4,6 +4,7 @@ import { tasks, type Task } from '../content/tasks'
 import { Skills } from './skills/Skills'
 import { About } from './about/About'
 import { Projects } from './projects/Projects'
+import { Journey } from './experience/Journey'
 
 const subtitles: Partial<Record<Surface, string>> = {
   about: 'Profile', projects: 'Project explorer', 'project-detail': 'Project explorer',
@@ -31,6 +32,7 @@ export function Section({ surface, selected, project }: { surface: Surface; sele
       // One Projects instance serves both views, so Back finds the explorer as it was left.
       ? <Projects open={surface === 'project-detail' ? project ?? '' : undefined}>{heading}</Projects> : heading}
     {surface === 'skills' && <Skills />}
+    {surface === 'experience' && <Journey />}
     {surface === 'quick-view' && <nav className="quick-outline" aria-label="Portfolio outline">
       {apps.map(([id, name]) => <a key={id} href={'#' + id}>{name}<ArrowRight size={15} /></a>)}</nav>}
     <div className="slot-list">{pending.map(task => <div key={task.id} className={selected?.id === task.id ? 'selected-slot' : ''}>
