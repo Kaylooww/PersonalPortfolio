@@ -106,3 +106,12 @@
 .quick-journey strong {font:700 17px var(--heading);}.quick-journey p {margin-top:4px;font-size:14px;line-height:1.5;color:var(--muted);}
 .quick-view .achievements,.quick-view .contact {margin-bottom:0;}.quick-view .contact-email {margin-top:0;}
 @media(max-width:850px) {.quick-hero {margin:-23px -18px 0;padding:22px 18px 44px;}.quick-skills div,.quick-journey li {grid-template-columns:1fr;}}
+/* Terminal: prompt, output log and the command table (Figma Terminal). */
+.terminal {min-height:330px;margin-bottom:28px;font:400 15px/1.5 var(--mono);color:#a4a8bc;cursor:text;}.terminal strong {font-weight:500;color:var(--accent);}
+.terminal-note {font-size:13px;}.terminal-entry {display:grid;gap:18px;margin-bottom:26px;}.terminal-entry p {overflow-wrap:anywhere;}
+.terminal-command {display:flex;align-items:center;font-size:17px;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;}.terminal-user {color:#a5dcb4;}
+.terminal-command label {white-space:pre;}.terminal-command input {flex:1;min-width:0;margin-left:.6ch;border:0;outline:0;background:none;color:var(--text);font:inherit;caret-color:#a5dcb4;}
+.terminal form.terminal-command {font-size:16px;}.terminal:focus-within form {outline:none;}
+.terminal-help {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;margin:0;}.terminal-help div {display:grid;grid-template-columns:148px minmax(0,1fr);}
+.terminal-help dt {font-size:17px;font-weight:500;color:var(--accent);}.terminal-help dd {margin:0;font-size:14px;align-self:center;}
+@media(max-width:850px) {.terminal-help {grid-template-columns:1fr;gap:10px;}.terminal-help div {grid-template-columns:130px minmax(0,1fr);}}

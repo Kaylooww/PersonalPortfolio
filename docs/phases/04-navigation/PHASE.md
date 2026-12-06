@@ -24,7 +24,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/04-navigation/PHASE.md. Implement only P04-01 (Recruiter Quick View). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P04-02 · Portfolio terminal
+### [x] P04-02 · Portfolio terminal
 
 Surface: `terminal`
 
