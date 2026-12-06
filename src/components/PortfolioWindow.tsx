@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Copy, Minus, Square, X } from 'lucide-react'
 import { titles, type Surface } from '../content/sections'
+import { preferences } from '../features/settings/preferences'
 
 type Offset = { x: number; y: number }
 const phone = '(max-width: 850px)'
@@ -25,6 +26,27 @@ export function PortfolioWindow({ title, closeTo, children }: {
     return () => {
       node.close()
       if (opener?.isConnected) opener.focus({ preventScroll: true })
+    }
+  }, [])
+  // Exit motion without delaying the close: copy the window as it looked, then let the real one go at once.
+  // Runs while the window is still on the page; the copy is only added once it has really left.
+  useLayoutEffect(() => {
+    const node = dialog.current!
+    return () => {
+      if (preferences().reducedMotion) return
+      // A plain element, not a second dialog, with the window's look and none of its ids or media.
+      const box = node.getBoundingClientRect(), ghost = document.createElement('div')
+      ghost.className = node.className + ' window-ghost'; ghost.inert = true; ghost.setAttribute('aria-hidden', 'true')
+      ghost.append(...node.cloneNode(true).childNodes)
+      ghost.querySelectorAll('[id], video, canvas').forEach(child => child.matches('video, canvas') ? child.remove() : child.removeAttribute('id'))
+      Object.assign(ghost.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px', translate: 'none' })
+      // React's development double-mount calls this without removing the window: no copy then.
+      queueMicrotask(() => {
+        if (node.isConnected) return
+        document.body.append(ghost)
+        window.setTimeout(() => ghost.remove(), 400)
+        ghost.addEventListener('animationend', () => ghost.remove())
+      })
     }
   }, [])
   useEffect(() => {

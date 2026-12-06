@@ -44,7 +44,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/05-preferences-motion/PHASE.md. Implement only P05-02 (Cinematic wallpaper and audio). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P05-03 · Window and project motion
+### [x] P05-03 · Window and project motion
 
 Surface: `projects`
 
