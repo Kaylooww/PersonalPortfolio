@@ -4,7 +4,7 @@ Add the requested preferences and motion while keeping the static paths usable.
 
 Each task owns one review slot. Implement only the ID in the current prompt. Check its heading after its acceptance check passes, report the review link, then stop. The running review index reads these headings directly.
 
-### [ ] P05-01 · Visitor preferences
+### [x] P05-01 · Visitor preferences
 
 Surface: `settings`
 

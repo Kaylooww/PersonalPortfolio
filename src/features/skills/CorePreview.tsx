@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Box, RotateCcw } from 'lucide-react'
 import { asset } from '../../content/sections'
 import type { Orbit, Viewer } from './createViewer'
+import { preferences } from '../settings/preferences'
 
 // Defaults show the Astra Core; About Me passes its own sculpture. Skills adds selectable orbit nodes.
 export function CorePreview({ model = 'models/astra-core.glb', poster = 'art/astra-core.webp', name = 'Astra Core',
@@ -10,7 +11,7 @@ export function CorePreview({ model = 'models/astra-core.glb', poster = 'art/ast
   orbit?: Orbit & { selected: string | null; active: string[] }
 }) {
   const [requested, setRequested] = useState(() =>
-    matchMedia('(min-width: 851px) and (prefers-reduced-motion: no-preference)').matches)
+    matchMedia('(min-width: 851px)').matches && !preferences().reducedMotion)
   const [status, setStatus] = useState<'poster' | 'loading' | 'ready' | 'error'>('poster')
   const [attempt, setAttempt] = useState(0)
   const canvas = useRef<HTMLCanvasElement>(null)

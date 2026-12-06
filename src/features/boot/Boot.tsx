@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { asset } from '../../content/sections'
+import { preferences } from '../settings/preferences'
 
 const seenKey = 'astraos-intro-seen'
 // Blocked storage counts as seen, so a visitor without sessionStorage never gets the intro on every load.
@@ -10,7 +11,7 @@ export function Boot({ onDone, children }: { onDone: () => void; children?: Reac
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     try { sessionStorage.setItem(seenKey, '1') } catch { /* see introSeen */ }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return onDone()
+    if (preferences().reducedMotion) return onDone()
     const node = dialog.current!
     node.showModal()
     return () => node.close()
