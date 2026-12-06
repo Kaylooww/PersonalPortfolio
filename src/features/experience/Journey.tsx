@@ -4,12 +4,12 @@ import { journey, journeyOrder, type JourneyEntry } from '../../content/journey'
 
 const direction = journeyOrder === 'newest-first' ? -1 : 1
 // Array sort is stable, so equal starts keep the order they were written in.
-const entries = [...journey].sort((a, b) => direction * (a.start < b.start ? -1 : a.start > b.start ? 1 : 0))
+export const entries = [...journey].sort((a, b) => direction * (a.start < b.start ? -1 : a.start > b.start ? 1 : 0))
 
 // '2024-06' reads as 'Jun 2024'; a year, 'Present' or a placeholder shows as written.
 const month = (value: string) => /^\d{4}-\d{2}$/.test(value)
   ? new Date(+value.slice(0, 4), +value.slice(5) - 1).toLocaleDateString('en', { month: 'short', year: 'numeric' }) : value
-const dates = (entry: JourneyEntry) => entry.end ? month(entry.start) + ' – ' + month(entry.end) : month(entry.start)
+export const dates = (entry: JourneyEntry) => entry.end ? month(entry.start) + ' – ' + month(entry.end) : month(entry.start)
 
 // Each entry opens on its own; several can be open at once.
 export function Journey() {

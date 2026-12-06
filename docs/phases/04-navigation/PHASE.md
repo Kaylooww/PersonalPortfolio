@@ -4,7 +4,7 @@ Add each optional way to explore the same local content.
 
 Each task owns one review slot. Implement only the ID in the current prompt. Check its heading after its acceptance check passes, report the review link, then stop. The running review index reads these headings directly.
 
-### [ ] P04-01 · Recruiter Quick View
+### [x] P04-01 · Recruiter Quick View
 
 Surface: `quick-view`
 

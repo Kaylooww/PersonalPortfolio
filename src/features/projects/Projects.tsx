@@ -8,7 +8,7 @@ const featured = projects.filter(project => project.featured)
 const categories = [...new Set(projects.map(project => project.category))]
 const initial = featured.length ? 'featured' : 'all'
 
-function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: Project }) {
   return <a className="project-card" href={'#project-detail/' + project.id} data-project={project.id}>
     <div className="project-media">{project.image
       ? <img src={asset(project.image)} alt={project.imageAlt ?? ''} loading="lazy" />
