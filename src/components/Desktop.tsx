@@ -3,7 +3,9 @@ import { ArrowUpRight, Folder, FolderCode, Github, Layers3, Menu, Play, Search, 
   SquareTerminal, Volume2, VolumeX, Home, ChevronsLeftRight } from 'lucide-react'
 import { apps, asset, type Surface } from '../content/sections'
 import { profile } from '../content/portfolio'
-import { usePreferences } from '../features/settings/preferences'
+import { setPreference } from '../features/settings/preferences'
+import { play, stop, useAmbient } from '../features/environment/ambient'
+import { Wallpaper } from '../features/environment/Wallpaper'
 
 const Mark = (_: { strokeWidth?: number }) => <img src={asset('icons/astra.svg')} alt="" />
 // [label, surface it opens, icon]; GitHub falls back to Contact until a profile URL is set.
@@ -23,15 +25,16 @@ function Clock() {
 }
 
 export function Desktop({ surface }: { surface: Surface }) {
-  const { sound } = usePreferences()
+  const playing = useAmbient()
   return <main className="desktop" id="desktop">
-    <div className="landscape" style={{ backgroundImage: 'url(' + asset('art/lacuna-dawn.webp') + ')' }} />
+    <Wallpaper />
     <header className="menubar">
       <a className="brand" href="#home"><Mark />AstraOS</a>
       <span className="menu-name">Desktop</span>
       <nav aria-label="System controls">
         <a className="utility" href="#command-palette" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K"><Search /></a>
-        <a className="utility" href="#settings" aria-label={sound ? 'Sound preferences, ambient sound on' : 'Sound preferences, ambient sound off'}>{sound ? <Volume2 /> : <VolumeX />}</a>
+        <button className="utility" aria-label="Ambient sound" aria-pressed={playing}
+          onClick={() => { setPreference('sound', !playing); if (playing) stop(); else play() }}>{playing ? <Volume2 /> : <VolumeX />}</button>
         <a className="utility" href="#settings" aria-label="Open settings"><Settings /></a>
         <Clock />
       </nav>

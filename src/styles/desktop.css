@@ -1,5 +1,12 @@
 .desktop { position: relative; isolation: isolate; color: #f5f5fa; display: grid; grid-template-rows: 48px 1fr auto; min-height: 100svh; }
-.landscape { position: absolute; inset: 0; z-index: -2; background-color: #111623; background-size: cover; background-position: center 52%; }
+.landscape { position: absolute; inset: 0; z-index: -2; overflow: hidden; background-color: #111623; }
+.landscape-still { position: absolute; inset: 0; background-size: cover; background-position: center 52%; }
+/* Dynamic wallpaper: bounded parallax (12px at most) and two slow fog bands over the lake. */
+.landscape.moving .landscape-still { inset: -14px; translate: var(--parallax-x,0) var(--parallax-y,0); transition: translate .6s ease-out; }
+.fog { position: absolute; left: -30%; width: 160%; pointer-events: none; background: radial-gradient(ellipse 30% 50% at 30% 50%,#c9c3ee2e,transparent 70%),radial-gradient(ellipse 25% 40% at 72% 55%,#e0c6d824,transparent 70%); filter: blur(6px); animation: fog-drift 70s ease-in-out infinite alternate; }
+.fog-far { top: 52%; height: 22%; opacity: .8; }.fog-near { top: 66%; height: 30%; animation-duration: 48s; animation-direction: alternate-reverse; }
+.landscape[data-paused=true] .fog { animation-play-state: paused; }
+@keyframes fog-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
 .landscape::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#090b1460,transparent 21%,transparent 78%,#080a1020),linear-gradient(0deg,#0d101b46,transparent 20%); }
 .menubar { display: flex; align-items: center; gap: 41px; padding: 0 30px 0 22px; border-bottom: 1px solid #ffffff29; background: #0b0d16df; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font: 700 16px var(--heading); }
@@ -62,7 +69,7 @@
 @keyframes boot-progress { 0% { transform:scaleX(.03); } 32.5% { transform:scaleX(.3); } 80%,100% { transform:scaleX(1); } }
 @keyframes boot-out { to { opacity:0; } }
 @media (max-width:850px) {
-  .desktop { grid-template-rows:48px 1fr auto; }.widgets,.dock,.menu-name { display:none; }.landscape { background-position:53% center; }
+  .desktop { grid-template-rows:48px 1fr auto; }.widgets,.dock,.menu-name { display:none; }.landscape-still { background-position:53% center; }
   .workspace { display:flex; flex-direction:column; justify-content:space-evenly; align-items:center; gap:35px; padding:36px 16px 24px; }
   .hero { order:0; margin:0; padding-bottom:10px; }.shortcuts { order:1; align-self:center; margin:0; width:min(560px,100%); max-width:none; padding:16px 6px; grid-template-columns:repeat(3,1fr); gap:8px 0; background:#141722e3; border:1px solid #64647799; border-radius:18px; }
   .shortcuts a { min-height:70px; }.shortcuts img { width:36px;height:36px; }.mobile-nav { display:flex; justify-content:space-evenly; background:#111320ee; border-top:1px solid #45475c; }
