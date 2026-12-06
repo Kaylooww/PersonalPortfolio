@@ -86,3 +86,11 @@
 .achievement-media.certificate {margin:14px 0 0;}.achievement-media.certificate img {width:100%;height:150px;border-radius:10px;background:#10131c;}.achievement-media.certificate:hover span {color:var(--text);}
 .achievement .eyebrow {margin-top:22px;color:var(--muted);}.achievement h3 {margin-top:6px;font:700 22px var(--heading);}.achievement-text {margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted);}
 .achievement-meta {margin-top:auto;padding-top:24px;font:12px var(--mono);color:var(--accent);}.achievement-meta span+span::before {content:'/';margin:0 14px;}
+/* Contact: the address, copy and mail actions, then profile links and the résumé (Figma Contact and Email Copied). */
+.contact {margin-bottom:16px;}.contact-email {margin-top:28px;font:400 clamp(24px,4vw,34px)/1.25 var(--heading);overflow-wrap:anywhere;user-select:all;}.contact-missing {color:var(--muted);user-select:auto;}
+.contact-actions {display:flex;flex-wrap:wrap;gap:12px 27px;margin-top:28px;}.contact-actions>* {min-height:43px;padding:0 19px;border-radius:12px;}
+.contact-status {min-height:20px;margin-top:28px;font-size:15px;color:var(--accent);}
+.contact-more {display:flex;flex-wrap:wrap;align-items:center;gap:24px 46px;margin-top:16px;padding-top:34px;border-top:1px solid var(--border);}
+.contact-link {display:grid;gap:8px;min-width:230px;}.contact-link span {font:500 12px var(--mono);color:var(--accent);}.contact-link strong {display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;overflow-wrap:anywhere;}.contact-link:hover strong {color:var(--accent);}
+.contact-resume {margin-left:auto;min-height:43px;padding:0 19px;border-radius:12px;}
+@media(max-width:850px) {.contact-link {min-width:0;}.contact-resume {margin-left:0;}}

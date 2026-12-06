@@ -64,7 +64,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/03-portfolio-windows/PHASE.md. Implement only P03-03 (Achievements and certifications). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P03-04 · Contact actions and résumé
+### [x] P03-04 · Contact actions and résumé
 
 Surface: `contact`
 
