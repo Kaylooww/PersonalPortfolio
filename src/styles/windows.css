@@ -145,3 +145,10 @@
 :root[data-theme=light] .quick-hero {color:#f5f5fa;--accent:#b8adff;}:root[data-theme=light] .quick-hero .secondary {background:#212334e8;border-color:#757589;color:#f5f5fa;}
 :root[data-theme=light] .setting-row input:not(:checked) {background:#c6c4d3;}:root[data-theme=light] .setting-row input:checked {background:var(--accent);}
 :root[data-theme=light] .core-preview:not(.about-sculpture) {--text:#f5f5fa;--muted:#a4a8bc;--border:#2c3040;color:var(--text);}
+/* Window motion: a short scale-and-fade in; on close a non-interactive copy fades out while the real window is already gone. */
+.portfolio-window[open] {animation:window-in .18s cubic-bezier(.2,.8,.3,1);}
+.portfolio-window.window-ghost {position:fixed;z-index:20;display:flex;flex-direction:column;margin:0;pointer-events:none;animation:window-out .14s ease-in forwards;}
+@keyframes window-in {from {opacity:0;transform:scale(.97) translateY(8px);}}
+@keyframes window-out {to {opacity:0;transform:scale(.98) translateY(4px);}}
+/* Project preview: the video sits over the still while the card is hovered or focused. */
+.project-media {position:relative;}.project-media video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
