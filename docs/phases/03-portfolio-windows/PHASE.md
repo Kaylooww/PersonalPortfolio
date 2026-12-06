@@ -44,7 +44,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/03-portfolio-windows/PHASE.md. Implement only P03-02 (Experience and education timeline). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P03-03 · Achievements and certifications
+### [x] P03-03 · Achievements and certifications
 
 Surface: `achievements`
 

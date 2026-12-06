@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="217" height="136" viewBox="0 0 217 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="medal / studio render" clip-path="url(#clip0_0_52)">
+<path id="Vector" d="M108.5 137.7C163.425 137.7 207.95 127.425 207.95 114.75C207.95 102.075 163.425 91.8 108.5 91.8C53.5753 91.8 9.05 102.075 9.05 114.75C9.05 127.425 53.5753 137.7 108.5 137.7Z" fill="url(#paint0_radial_0_52)"/>
+<g id="Group">
+<path id="Vector_2" d="M156.213 45.3888C166.443 65.4661 153.374 92.6264 127.023 106.053C100.671 119.48 71.0165 114.088 60.7866 94.0112C50.5567 73.934 63.6258 46.7736 89.9772 33.3469C116.329 19.9202 145.984 25.3116 156.213 45.3888Z" stroke-width="22.95" stroke="url(#paint1_linear_0_52)"/>
+<path id="Vector_3" d="M152.383 41.6165C162.613 61.6937 149.205 89.0268 122.435 102.667C95.6657 116.306 65.6717 111.088 55.4418 91.0106C45.212 70.9334 58.6201 43.6003 85.3898 29.9605C112.159 16.3207 142.153 21.5392 152.383 41.6165Z" stroke-width="17.85" stroke="url(#paint2_linear_0_52)"/>
+<path id="Vector_4" d="M158.428 36.6287C170.789 60.8887 155.718 93.3403 124.765 109.111C93.8128 124.882 58.7002 118.001 46.3391 93.7407C33.978 69.4807 49.0493 37.0291 80.0017 21.2581C110.954 5.48705 146.067 12.3687 158.428 36.6287Z" stroke-width="0.85" stroke="#D7CEFF"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_52" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(108.5 114.75) scale(99.45 22.95)">
+<stop stop-color="#8275C2" stop-opacity="0.45"/>
+<stop offset="1" stop-color="#171A26" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_52" x1="42.2638" y1="57.6581" x2="95.7919" y2="124.653" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BCB3EA"/>
+<stop offset="0.43" stop-color="#686A99"/>
+<stop offset="0.86" stop-color="#252942"/>
+<stop offset="1" stop-color="#A59DCD"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_52" x1="36.919" y1="54.6576" x2="137.103" y2="115.087" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E4DEFE"/>
+<stop offset="0.26" stop-color="#8D89C9"/>
+<stop offset="0.53" stop-color="#474E80"/>
+<stop offset="0.79" stop-color="#CAC0FF"/>
+<stop offset="1" stop-color="#5B5689"/>
+</linearGradient>
+<clipPath id="clip0_0_52">
+<rect width="217" height="136" fill="white"/>
+</clipPath>
+</defs>
+</svg>
