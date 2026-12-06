@@ -74,9 +74,17 @@
   .hero { order:0; margin:0; padding-bottom:10px; }.shortcuts { order:1; align-self:center; margin:0; width:min(560px,100%); max-width:none; padding:16px 6px; grid-template-columns:repeat(3,1fr); gap:8px 0; background:#141722e3; border:1px solid #64647799; border-radius:18px; }
   .shortcuts a { min-height:70px; }.shortcuts img { width:36px;height:36px; }.mobile-nav { display:flex; justify-content:space-evenly; background:#111320ee; border-top:1px solid #45475c; }
   .mobile-nav a { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:55px; min-width:72px; font-size:12px; }.mobile-nav svg {width:16px;}
-  .hero h1 {font-size:clamp(44px,8vw,68px);}.menubar {padding:0 13px;}.desktop-review {bottom:60px;}
+  .hero h1 {font-size:clamp(44px,8vw,68px);}.menubar {padding:0 13px;}.desktop-review {bottom:74px;}
 }
-@media(max-width:450px) { .utility {width:33px;}.menubar time {margin-left:6px;font-size:10px;}.hero-actions {gap:8px;}.primary,.secondary {padding:0 13px; font-size:13px;}.shortcuts {max-width:360px;} }
+/* Tablet and phone (Figma 768 and 390 frames): 54px bar, a roomier launcher, a 62px bottom bar and 44px touch targets. */
+@media (max-width:850px) {
+  .desktop { grid-template-rows:54px 1fr auto; }.brand { min-height:44px; }
+  .hero h1 { font-size:clamp(48px,10.6vw,82px); }
+  .shortcuts { padding:19px 8px; gap:22px 0; }.shortcuts a { min-height:78px; font-size:13px; font-weight:400; }.shortcuts img { width:38px; height:38px; }
+  .mobile-nav { justify-content:space-between; padding:0 14px; }.mobile-nav a { min-height:62px; padding:0 4px; font-size:13px; }
+  .mobile-nav svg,.mobile-nav img { width:18px; height:18px; color:var(--accent); }.mobile-nav a[aria-current] { color:var(--accent); }
+}
+@media(max-width:450px) { .utility {width:44px;}.menubar time {margin-left:6px;font-size:10px;}.hero-actions {gap:8px;}.primary,.secondary {padding:0 13px; font-size:13px;}.shortcuts {max-width:360px;} }
 /* Light appearance: system chrome turns light; the hero stays light text over the wallpaper. */
 :root[data-theme=light] .menubar {background:#f4f3f9e6;border-color:#d2d0de;color:var(--text);}:root[data-theme=light] .menu-name {color:var(--muted);}
 :root[data-theme=light] .widget {color:var(--text);border-color:#ffffffb0;}:root[data-theme=light] .widget h2,:root[data-theme=light] .identity small {color:var(--accent);}

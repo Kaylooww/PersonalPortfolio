@@ -6,7 +6,7 @@
 .windowbar {display:flex;align-items:center;gap:10px;flex-shrink:0;height:48px;cursor:grab;user-select:none;touch-action:none;padding:0 8px 0 21px;background:#181a25;border-bottom:1px solid var(--border);font-size:13px;color:#d3d0e1;}.window-mark {color:var(--accent);}
 .windowbar:active {cursor:grabbing;}.maximized .windowbar {cursor:default;}.window-controls {margin-left:auto;display:flex;}
 .windowbar button {display:grid;place-items:center;width:44px;height:44px;border-radius:7px;cursor:pointer;}.windowbar button:hover {background:#292a40;}.windowbar button:last-child:hover {background:#3a293a;}
-.window-body {padding:30px clamp(18px,3.5vw,40px) 34px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#55556d var(--base);}.window-body:focus {outline:none;}
+.window-body {padding:30px clamp(18px,3.5vw,40px) 34px;overflow:auto;overflow-wrap:break-word;overscroll-behavior:contain;scrollbar-color:#55556d var(--base);}.window-body:focus {outline:none;}
 .section-heading {margin:0 0 22px;}.eyebrow,.slot-meta,.review-strip code {font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);}
 .section-heading h2 {font:700 clamp(29px,4.4vw,45px)/1.12 var(--heading);letter-spacing:-.045em;margin-top:8px;}.section-heading>p:last-child:not(.eyebrow) {font-size:14px;color:var(--muted);margin-top:10px;}
 .slot-list,.review-list {display:grid;gap:12px;}.task-slot {padding:17px 19px;border:1px solid var(--border);border-radius:12px;background:var(--surface);}
@@ -105,7 +105,7 @@
 .quick-journey {display:grid;gap:22px;margin:0;padding:0;list-style:none;}.quick-journey li {display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 20px;}.quick-date {font:13px var(--mono);color:var(--accent);}
 .quick-journey strong {font:700 17px var(--heading);}.quick-journey p {margin-top:4px;font-size:14px;line-height:1.5;color:var(--muted);}
 .quick-view .achievements,.quick-view .contact {margin-bottom:0;}.quick-view .contact-email {margin-top:0;}
-@media(max-width:850px) {.quick-hero {margin:-23px -18px 0;padding:22px 18px 44px;}.quick-skills div,.quick-journey li {grid-template-columns:1fr;}}
+@media(max-width:850px) {.portfolio-window.view-quick-view {width:100%;}.quick-hero {margin:-23px -18px 0;padding:22px 18px 44px;}.quick-skills div,.quick-journey li {grid-template-columns:1fr;}}
 /* Terminal: prompt, output log and the command table (Figma Terminal). */
 .terminal {min-height:330px;margin-bottom:28px;font:400 15px/1.5 var(--mono);color:#a4a8bc;cursor:text;}.terminal strong {font-weight:500;color:var(--accent);}
 .terminal-note {font-size:13px;}.terminal-entry {display:grid;gap:18px;margin-bottom:26px;}.terminal-entry p {overflow-wrap:anywhere;}
@@ -152,3 +152,8 @@
 @keyframes window-out {to {opacity:0;transform:scale(.98) translateY(4px);}}
 /* Project preview: the video sits over the still while the card is hovered or focused. */
 .project-media {position:relative;}.project-media video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+/* Touch targets on tablet and phone: every chip, switch row and small button is at least 44px tall. */
+@media(max-width:850px) {
+  :is(.project-lists,.skill-categories,.appearance,.skill-row,.detail-media-switch) button,.project-search,.palette-search input {min-height:44px;min-width:44px;}.project-search {height:46px;}
+  :is(.outline-button,.detail-back,.quick-crumbs .secondary,.contact-actions>*,.contact-resume,.detail-actions>*) {min-height:44px;}
+}

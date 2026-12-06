@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Folder, FolderCode, Github, Layers3, Menu, Play, Search, Send, Settings,
-  SquareTerminal, Volume2, VolumeX, Home, ChevronsLeftRight } from 'lucide-react'
+import { ArrowUpRight, Folder, FolderCode, Github, Layers3, LayoutGrid, Play, Search, Send, Settings,
+  SquareTerminal, Volume2, VolumeX } from 'lucide-react'
 import { apps, asset, type Surface } from '../content/sections'
 import { profile } from '../content/portfolio'
 import { setPreference } from '../features/settings/preferences'
@@ -68,7 +68,9 @@ export function Desktop({ surface }: { surface: Surface }) {
         aria-label={id === 'github' && !profile.github ? 'GitHub contact details' : name}
         aria-current={id === surface || (id === 'projects' && surface === 'project-detail') ? 'page' : undefined}>
         <span className="dock-tooltip" aria-hidden="true">{name}</span><Icon strokeWidth={1.6} /></a>)}</nav>
-    <nav className="mobile-nav" aria-label="Mobile navigation"><a href="#home"><Home />Home</a>
-      <a href="#projects"><ChevronsLeftRight />Projects</a><a href="#quick-view"><Menu />Quick View</a></nav>
+    {/* Figma Tablet and Mobile: Home, Projects and Quick View with the Astra mark, folder and grid glyphs. */}
+    <nav className="mobile-nav" aria-label="Mobile navigation"><a href="#home" aria-current={surface === 'home' ? 'page' : undefined}><Mark />Home</a>
+      <a href="#projects" aria-current={surface === 'projects' || surface === 'project-detail' ? 'page' : undefined}><FolderCode />Projects</a>
+      <a href="#quick-view" aria-current={surface === 'quick-view' ? 'page' : undefined}><LayoutGrid />Quick View</a></nav>
   </main>
 }

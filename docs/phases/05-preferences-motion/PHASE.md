@@ -64,7 +64,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/05-preferences-motion/PHASE.md. Implement only P05-03 (Window and project motion). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P05-04 · Tablet and phone refinement
+### [x] P05-04 · Tablet and phone refinement
 
 Surface: `home`
 
