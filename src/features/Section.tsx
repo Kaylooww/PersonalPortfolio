@@ -9,6 +9,7 @@ import { Contact } from './contact/Contact'
 import { QuickView } from './quick-view/QuickView'
 import { Terminal } from './terminal/Terminal'
 import { CommandPalette } from './command-palette/CommandPalette'
+import { Settings } from './settings/Settings'
 
 const subtitles: Partial<Record<Surface, string>> = {
   about: 'Profile', projects: 'Project explorer', 'project-detail': 'Project explorer',
@@ -42,6 +43,7 @@ export function Section({ surface, selected, project }: { surface: Surface; sele
     {surface === 'quick-view' && <QuickView />}
     {surface === 'terminal' && <Terminal />}
     {surface === 'command-palette' && <CommandPalette />}
+    {surface === 'settings' && <Settings />}
     <div className="slot-list">{pending.map(task => <div key={task.id} className={selected?.id === task.id ? 'selected-slot' : ''}>
       <TaskSlot task={task} /></div>)}</div>
   </>

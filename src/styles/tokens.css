@@ -17,6 +17,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { background: transparent; border: 0; }
 button svg, a svg { flex-shrink: 0; }
 code { font-family: var(--mono); }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+:root[data-theme=light] {
+  color-scheme: light;
+  --ink: #e9e7f2; --base: #f7f6fb; --surface: #ffffff; --accent: #5a4ec2;
+  --secondary: #6d66c9; --text: #1b1a2b; --muted: #555869; --border: #dcdae7;
+  --line: #b4b2c6; --glass: rgb(247 246 252 / 88%);
+}
+:root[data-theme=light] :focus-visible { outline-color: var(--accent); }
+/* The visitor's Reduced motion setting, which starts from the system preference (src/features/settings). */
+:root[data-motion=reduce] *, :root[data-motion=reduce] *::before, :root[data-motion=reduce] *::after {
+  scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important;
 }

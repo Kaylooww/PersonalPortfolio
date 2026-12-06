@@ -125,3 +125,23 @@
 .palette-empty:not(:empty) {padding:20px 13px;font-size:15px;color:var(--muted);}
 .palette-keys {display:flex;gap:42px;margin-top:14px;padding-left:10px;font:11px var(--mono);color:var(--muted);}
 @media(max-width:850px) {.palette-search kbd,.palette-keys {display:none;}}
+/* Settings: Appearance plus three switches (Figma Settings). */
+.settings {display:grid;max-width:832px;margin-bottom:16px;}
+.setting-row {display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px;cursor:pointer;}.setting-row:first-child {min-height:58px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);cursor:default;}
+.setting-row h3 {font:700 17px var(--heading);}.setting-row span {display:grid;gap:4px;}.setting-row strong {font-size:17px;font-weight:400;}.setting-row small {font-size:13px;color:var(--muted);}
+.appearance {display:flex;gap:8px;margin-right:90px;}.appearance button {min-height:32px;padding:0 12px;border-radius:7px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:500;}.appearance button:hover {color:var(--text);}.appearance button[aria-pressed="true"] {background:var(--border);color:var(--text);}
+.setting-row input {appearance:none;flex:none;position:relative;width:42px;height:24px;margin:0 20px 0 0;border-radius:12px;background:#3d3f4f;cursor:pointer;transition:background .16s ease;}
+.setting-row input::after {content:'';position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:#f3f2f8;transition:transform .16s ease;}
+.setting-row input:checked {background:#7769c8;}.setting-row input:checked::after {transform:translateX(18px);}
+@media(max-width:850px) {.appearance,.setting-row input {margin-right:0;}}
+/* Light appearance: the window colors that are not tokens. Media stages and the 3D preview stay dark. */
+:root[data-theme=light] .windowbar {background:#ecebf3;color:#3b3a4d;}:root[data-theme=light] .windowbar button:hover {background:#dedcea;}:root[data-theme=light] .windowbar button:last-child:hover {background:#f1d9de;}
+:root[data-theme=light] .portfolio-window {border-color:#c9c7d6;box-shadow:0 32px 95px #1b1a2b40;}:root[data-theme=light] .window-body {scrollbar-color:#bdbbcc var(--base);}
+:root[data-theme=light] .secondary,:root[data-theme=light] .outline-button {background:#ffffffe8;border-color:#b9b7c9;color:var(--text);}
+:root[data-theme=light] .review-strip {background:#efedfb;border-color:#c8c2ea;}:root[data-theme=light] .review-strip a {color:var(--accent);}:root[data-theme=light] .review-strip p,:root[data-theme=light] .task-slot p,:root[data-theme=light] .journey-details {color:var(--muted);}
+:root[data-theme=light] :is(.journey-item,.achievement) {border-color:var(--border);}:root[data-theme=light] .journey::before {background:#b4aee0;}:root[data-theme=light] .journey-item::before {background:var(--accent);}
+:root[data-theme=light] .model-controls button:hover {background:var(--border);}:root[data-theme=light] .palette li[aria-selected="true"] {background:#e7e5f4;}:root[data-theme=light] .palette-search input::placeholder {color:var(--muted);}
+:root[data-theme=light] .terminal {color:var(--muted);}:root[data-theme=light] .terminal-user {color:#2d7a47;}:root[data-theme=light] .terminal-command input {caret-color:#2d7a47;}
+:root[data-theme=light] .quick-hero {color:#f5f5fa;--accent:#b8adff;}:root[data-theme=light] .quick-hero .secondary {background:#212334e8;border-color:#757589;color:#f5f5fa;}
+:root[data-theme=light] .setting-row input:not(:checked) {background:#c6c4d3;}:root[data-theme=light] .setting-row input:checked {background:var(--accent);}
+:root[data-theme=light] .core-preview:not(.about-sculpture) {--text:#f5f5fa;--muted:#a4a8bc;--border:#2c3040;color:var(--text);}
