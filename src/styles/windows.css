@@ -9,10 +9,9 @@
 .window-body {padding:30px clamp(18px,3.5vw,40px) 34px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#55556d var(--base);}.window-body:focus {outline:none;}
 .section-heading {margin:0 0 22px;}.eyebrow,.slot-meta,.review-strip code {font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);}
 .section-heading h2 {font:700 clamp(29px,4.4vw,45px)/1.12 var(--heading);letter-spacing:-.045em;margin-top:8px;}.section-heading>p:last-child:not(.eyebrow) {font-size:14px;color:var(--muted);margin-top:10px;}
-.slot-list,.review-list {display:grid;gap:12px;}.task-slot,.quick-outline a {padding:17px 19px;border:1px solid var(--border);border-radius:12px;background:var(--surface);}
+.slot-list,.review-list {display:grid;gap:12px;}.task-slot {padding:17px 19px;border:1px solid var(--border);border-radius:12px;background:var(--surface);}
 .task-slot h3 {font:500 20px var(--heading);margin:8px 0;}.task-slot p {color:#babaca;font-size:14px;line-height:1.55;max-width:74ch;}.slot-meta {display:flex;align-items:center;gap:8px;font-size:10px;}.selected-slot .task-slot {border-color:var(--secondary);}
 .review-strip a,.outline-button {display:inline-flex;align-items:center;gap:7px;}
-.quick-outline {display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:15px;}.quick-outline a {display:flex;align-items:center;justify-content:space-between;font-size:14px;}
 .review-list section {padding:8px 0 16px;}.review-list h3 {font:500 18px var(--heading);margin:0 0 9px;}.review-list a {display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--border);font-size:14px;}.review-list a:hover {background:var(--surface);}.review-list a svg {width:14px;color:var(--accent);}.review-list a svg:last-child {margin-left:auto;}.review-list code {font-size:11px;color:var(--muted);}
 .review-strip {display:grid;gap:10px;padding:14px 17px;margin-bottom:16px;background:#222436;border:1px solid #514b6b;border-radius:12px;}.review-strip a {font-size:12px;color:#d5caff;width:max-content;min-height:26px;}.review-strip div {display:grid;gap:6px;}.review-strip strong {font:500 16px var(--heading);}.review-strip p {font-size:13px;line-height:1.5;color:#c5c1d5;}.desktop-review .review-strip {margin:0;}
 .core-preview {overflow:hidden;background:#151824;border:1px solid #444459;border-radius:14px;margin-bottom:16px;}.model-stage {position:relative;height:clamp(200px,36vh,352px);background:radial-gradient(ellipse at 50% 55%,#30304d 0%,#191b2c 50%,#10121c 100%);}
@@ -22,7 +21,7 @@
 @media(max-width:850px) {
   .portfolio-window {width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;}.portfolio-window:not(.maximized) {translate:none;}
   .windowbar {cursor:default;}.windowbar .window-max {display:none;}.window-body {flex:1;padding:23px 18px 36px;}
-  .review-list a {gap:7px;font-size:13px;}.quick-outline {grid-template-columns:1fr;}.model-stage {height:230px;}
+  .review-list a {gap:7px;font-size:13px;}.model-stage {height:230px;}
 }
 /* Skills: chips, the Astra Core orbit, one detail line and the grouped list (Figma Skills and its reduced-motion list). */
 .skill-categories {margin-bottom:14px;}.skills-orbit .model-stage::before {left:41%;right:41%;bottom:30%;}
@@ -94,3 +93,16 @@
 .contact-link {display:grid;gap:8px;min-width:230px;}.contact-link span {font:500 12px var(--mono);color:var(--accent);}.contact-link strong {display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;overflow-wrap:anywhere;}.contact-link:hover strong {color:var(--accent);}
 .contact-resume {margin-left:auto;min-height:43px;padding:0 19px;border-radius:12px;}
 @media(max-width:850px) {.contact-link {min-width:0;}.contact-resume {margin-left:0;}}
+/* Quick View: a hero over the wallpaper, then every section in one scroll (Figma Quick View / Scroll). */
+.portfolio-window.view-quick-view {width:min(960px,calc(100vw - 72px));}.quick-view {margin-bottom:36px;}
+.quick-hero {margin:-30px calc(-1 * clamp(18px,3.5vw,40px)) 0;padding:28px clamp(18px,3.5vw,40px) 60px;background:center 30%/cover;}
+.quick-crumbs {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px;}.quick-crumbs .secondary {min-height:43px;padding:0 18px;}
+.quick-hero h2 {font:700 clamp(36px,6vw,62px)/1.1 var(--heading);letter-spacing:-.03em;}.quick-title {margin-top:18px;font:400 18px var(--mono);}.quick-hero p:last-child {margin-top:16px;font-size:16px;}
+.quick-view section {padding:44px 0 4px;}.quick-view section+section {border-top:1px solid var(--border);margin-top:40px;}.quick-view section>h3 {margin-bottom:22px;font:500 28px var(--heading);}
+.quick-lead {font-size:16px;line-height:1.55;color:var(--muted);}.quick-view .about-facts {margin:28px 0 0;}
+.quick-project {display:grid;align-content:start;gap:8px;}.quick-links {display:flex;gap:18px;font-size:13px;}.quick-links a {display:inline-flex;align-items:center;gap:6px;color:var(--accent);}
+.quick-skills {display:grid;gap:14px;margin:0;}.quick-skills div {display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 20px;}.quick-skills dt {font:500 12px var(--mono);color:var(--accent);}.quick-skills dd {margin:0;font-size:14px;color:var(--muted);}.quick-skills strong {color:var(--text);font-weight:500;}
+.quick-journey {display:grid;gap:22px;margin:0;padding:0;list-style:none;}.quick-journey li {display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 20px;}.quick-date {font:13px var(--mono);color:var(--accent);}
+.quick-journey strong {font:700 17px var(--heading);}.quick-journey p {margin-top:4px;font-size:14px;line-height:1.5;color:var(--muted);}
+.quick-view .achievements,.quick-view .contact {margin-bottom:0;}.quick-view .contact-email {margin-top:0;}
+@media(max-width:850px) {.quick-hero {margin:-23px -18px 0;padding:22px 18px 44px;}.quick-skills div,.quick-journey li {grid-template-columns:1fr;}}
