@@ -68,7 +68,7 @@
 .project-card h3 {margin:8px 17px 0;font:700 19px var(--heading);}.project-card>p {margin:6px 17px 0;font-size:13px;color:var(--muted);}
 .project-tags {display:flex;flex-wrap:wrap;gap:4px 10px;margin:12px 17px 0;padding:0;list-style:none;font:11px var(--mono);color:var(--accent);}
 .project-open {display:inline-flex;align-items:center;gap:8px;margin:14px 17px 18px;font-size:13px;font-weight:500;}
-.project-empty,.journey-empty {display:grid;justify-items:center;gap:12px;padding:40px 20px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:14px;}.project-empty>svg,.journey-empty>svg {color:var(--accent);}
+.project-empty,.journey-empty,.achievements-empty {display:grid;justify-items:center;gap:12px;padding:40px 20px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:14px;}.project-empty>svg,.journey-empty>svg,.achievements-empty>svg {color:var(--accent);}
 /* My Journey: a dotted line beside expandable entries (Figma Experience and Journey Details). */
 .journey {position:relative;display:grid;gap:12px;margin:0 0 16px;padding:0 0 0 48px;list-style:none;}.journey::before {content:'';position:absolute;left:20px;top:18px;bottom:6px;width:2px;background:#77709d;}
 .journey-item {position:relative;border:1px solid #505363;border-radius:10px;background:var(--surface);transition:border-color .16s ease;}.journey-item:hover {border-color:#77709d;}
@@ -78,3 +78,11 @@
 .journey-date,.journey-sign {font:13px var(--mono);color:var(--accent);white-space:nowrap;}.journey-sign {padding-left:10px;}
 .journey-details {margin:0 16px 14px;padding-top:12px;border-top:1px solid var(--border);font-size:14px;line-height:1.55;color:#c5c1d5;}
 @media(max-width:850px) {.journey {padding-left:30px;}.journey::before {left:8px;}.journey-item::before {left:-27px;}.journey-item>button {grid-template-columns:minmax(0,1fr) 30px;gap:6px 8px;}.journey-date {grid-row:2;}.journey-sign {grid-area:1/2/3/3;padding-left:0;text-align:center;}}
+/* Achievements: two-up cards with a certificate image or a decorative render (Figma Achievements). */
+.achievements {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px 32px;margin:0 0 16px;padding:0;list-style:none;}
+.achievement {display:flex;flex-direction:column;padding:4px 18px 26px;border:1px solid #505363;border-radius:16px;background:var(--surface);}
+.achievement-media {display:grid;justify-items:center;gap:4px;}.achievement-media img {width:217px;max-width:100%;height:136px;object-fit:contain;}
+.achievement-media span {justify-self:start;display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);color:var(--accent);}
+.achievement-media.certificate {margin:14px 0 0;}.achievement-media.certificate img {width:100%;height:150px;border-radius:10px;background:#10131c;}.achievement-media.certificate:hover span {color:var(--text);}
+.achievement .eyebrow {margin-top:22px;color:var(--muted);}.achievement h3 {margin-top:6px;font:700 22px var(--heading);}.achievement-text {margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted);}
+.achievement-meta {margin-top:auto;padding-top:24px;font:12px var(--mono);color:var(--accent);}.achievement-meta span+span::before {content:'/';margin:0 14px;}
