@@ -8,6 +8,7 @@ import { Achievements } from './achievements/Achievements'
 import { Contact } from './contact/Contact'
 import { QuickView } from './quick-view/QuickView'
 import { Terminal } from './terminal/Terminal'
+import { CommandPalette } from './command-palette/CommandPalette'
 
 const subtitles: Partial<Record<Surface, string>> = {
   about: 'Profile', projects: 'Project explorer', 'project-detail': 'Project explorer',
@@ -33,13 +34,14 @@ export function Section({ surface, selected, project }: { surface: Surface; sele
   return <>
     {surface === 'about' ? <About>{heading}</About> : surface === 'projects' || surface === 'project-detail'
       // One Projects instance serves both views, so Back finds the explorer as it was left.
-      ? <Projects open={surface === 'project-detail' ? project ?? '' : undefined}>{heading}</Projects> : surface !== 'quick-view' && surface !== 'terminal' && heading}
+      ? <Projects open={surface === 'project-detail' ? project ?? '' : undefined}>{heading}</Projects> : !['quick-view', 'terminal', 'command-palette'].includes(surface) && heading}
     {surface === 'skills' && <Skills />}
     {surface === 'experience' && <Journey />}
     {surface === 'achievements' && <Achievements />}
     {surface === 'contact' && <Contact />}
     {surface === 'quick-view' && <QuickView />}
     {surface === 'terminal' && <Terminal />}
+    {surface === 'command-palette' && <CommandPalette />}
     <div className="slot-list">{pending.map(task => <div key={task.id} className={selected?.id === task.id ? 'selected-slot' : ''}>
       <TaskSlot task={task} /></div>)}</div>
   </>

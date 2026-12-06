@@ -44,7 +44,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/04-navigation/PHASE.md. Implement only P04-02 (Portfolio terminal). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P04-03 · Keyboard command palette
+### [x] P04-03 · Keyboard command palette
 
 Surface: `command-palette`
 
