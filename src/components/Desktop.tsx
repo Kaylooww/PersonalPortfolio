@@ -28,7 +28,7 @@ export function Desktop({ surface }: { surface: Surface }) {
       <a className="brand" href="#home"><Mark />AstraOS</a>
       <span className="menu-name">Desktop</span>
       <nav aria-label="System controls">
-        <a className="utility" href="#command-palette" aria-label="Open command palette"><Search /></a>
+        <a className="utility" href="#command-palette" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K"><Search /></a>
         <a className="utility" href="#settings" aria-label="Sound preferences"><VolumeX /></a>
         <a className="utility" href="#settings" aria-label="Open settings"><Settings /></a>
         <Clock />

@@ -4,7 +4,7 @@ import { asset } from '../../content/sections'
 import { profile } from '../../content/portfolio'
 
 // Only well-formed values become actions; anything else is treated as not configured.
-const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email) ? profile.email : ''
+export const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email) ? profile.email : ''
 const web = (url: string) => /^https:\/\/[^\s]+$/.test(url) ? url : ''
 const links = [['GitHub', web(profile.github)], ['LinkedIn', web(profile.linkedIn)]].filter(([, url]) => url)
 // The résumé must be a local file under public/, never an outside address.

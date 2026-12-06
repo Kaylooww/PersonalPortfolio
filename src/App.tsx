@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Desktop } from './components/Desktop'
 import { PortfolioWindow } from './components/PortfolioWindow'
 import { ReviewIndex, ReviewStrip } from './components/Review'
@@ -21,6 +21,14 @@ export function App() {
     : hash.startsWith('review/') ? 'review' : 'home')
   // The intro plays once per session on the normal entry; #boot replays it on demand.
   const [intro, setIntro] = useState(() => (hash === '' || hash === 'home') && !introSeen())
+  // Ctrl+K or Cmd+K opens the command palette from anywhere.
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); location.hash = '#command-palette' }
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [])
   return <>
     <Desktop surface={surface} />
     {surface === 'home' && selected && <aside className="desktop-review"><ReviewStrip task={selected} /></aside>}
