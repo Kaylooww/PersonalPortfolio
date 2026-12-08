@@ -90,9 +90,9 @@
 .contact-actions {display:flex;flex-wrap:wrap;gap:12px 27px;margin-top:28px;}.contact-actions>* {min-height:43px;padding:0 19px;border-radius:12px;}
 .contact-status {min-height:20px;margin-top:28px;font-size:15px;color:var(--accent);}
 .contact-more {display:flex;flex-wrap:wrap;align-items:center;gap:24px 46px;margin-top:16px;padding-top:34px;border-top:1px solid var(--border);}
-.contact-link {display:grid;gap:8px;min-width:230px;}.contact-link span {font:500 12px var(--mono);color:var(--accent);}.contact-link strong {display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;overflow-wrap:anywhere;}.contact-link:hover strong {color:var(--accent);}
+.contact-links {display:flex;gap:14px;}.contact-link {display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--border);border-radius:14px;background:var(--surface);transition:border-color .15s,color .15s;}.contact-link:hover {border-color:var(--accent);color:var(--accent);}
 .contact-resume {margin-left:auto;min-height:43px;padding:0 19px;border-radius:12px;}
-@media(max-width:850px) {.contact-link {min-width:0;}.contact-resume {margin-left:0;}}
+@media(max-width:850px) {.contact-resume {margin-left:0;}}
 /* Quick View: a hero over the wallpaper, then every section in one scroll (Figma Quick View / Scroll). */
 .portfolio-window.view-quick-view {width:min(960px,calc(100vw - 72px));}.quick-view {margin-bottom:36px;}
 .quick-hero {margin:-30px calc(-1 * clamp(18px,3.5vw,40px)) 0;padding:28px clamp(18px,3.5vw,40px) 60px;background:center 30%/cover;}
