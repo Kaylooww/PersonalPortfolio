@@ -1,14 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, Check } from 'lucide-react'
 import { asset } from '../../content/sections'
-import { profile } from '../../content/portfolio'
-
-// Only well-formed values become actions; anything else is treated as not configured.
-export const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email) ? profile.email : ''
-const web = (url: string) => /^https:\/\/[^\s]+$/.test(url) ? url : ''
-const links = [['GitHub', web(profile.github)], ['LinkedIn', web(profile.linkedIn)]].filter(([, url]) => url)
-// The résumé must be a local file under public/, never an outside address.
-export const resume = profile.resume && !/^[a-z]+:|^\/\//i.test(profile.resume) ? profile.resume : ''
+import { email, links, resume } from './links'
 
 export function Contact() {
   const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle')

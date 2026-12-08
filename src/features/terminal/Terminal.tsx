@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { asset } from '../../content/sections'
-import { resume } from '../contact/Contact'
+import { resume } from '../contact/links'
 
 // The whole allowlist. Input is only compared with these names and shown back as text; nothing is evaluated or sent anywhere.
 const commands = [
