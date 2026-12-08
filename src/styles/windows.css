@@ -145,6 +145,8 @@
 :root[data-theme=light] .quick-hero {color:#f5f5fa;--accent:#b8adff;}:root[data-theme=light] .quick-hero .secondary {background:#212334e8;border-color:#757589;color:#f5f5fa;}
 :root[data-theme=light] .setting-row input:not(:checked) {background:#c6c4d3;}:root[data-theme=light] .setting-row input:checked {background:var(--accent);}
 :root[data-theme=light] .core-preview:not(.about-sculpture) {--text:#f5f5fa;--muted:#a4a8bc;--border:#2c3040;color:var(--text);}
+/* The 3D card stays dark in light theme, so its button keeps the dark style too. */
+:root[data-theme=light] .core-preview:not(.about-sculpture) .outline-button {background:#212334e8;border-color:#757589;}
 /* Window motion: a short scale-and-fade in; on close a non-interactive copy fades out while the real window is already gone. */
 .portfolio-window[open] {animation:window-in .18s cubic-bezier(.2,.8,.3,1);}
 .portfolio-window.window-ghost {position:fixed;z-index:20;display:flex;flex-direction:column;margin:0;pointer-events:none;animation:window-out .14s ease-in forwards;}
@@ -155,5 +157,5 @@
 /* Touch targets on tablet and phone: every chip, switch row and small button is at least 44px tall. */
 @media(max-width:850px) {
   :is(.project-lists,.skill-categories,.appearance,.skill-row,.detail-media-switch) button,.project-search,.palette-search input {min-height:44px;min-width:44px;}.project-search {height:46px;}
-  :is(.outline-button,.detail-back,.quick-crumbs .secondary,.contact-actions>*,.contact-resume,.detail-actions>*) {min-height:44px;}
+  :is(.outline-button,.detail-back,.quick-crumbs .secondary,.contact-actions>*,.contact-resume,.detail-actions>*,.review-strip a) {min-height:44px;}
 }
