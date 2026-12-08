@@ -19,3 +19,36 @@ Vite reports a size advisory for the optional 3D chunk (about 159 kB gzip in thi
 ## Repeat after a task
 
 Run `npm run check:tasks` and `npm run build`. Use `npm run preview` to exercise the normal entry point and the specific `/#review/Pxx-yy` route. Check the neighboring placeholders, keyboard return path and the task's device or motion requirements. Record deviations beside the matching task before marking it complete.
+
+## P06-01 · Accessible interaction pass
+
+Audited in headless Chromium at 1440 × 900, 768 × 1024 and 390 × 844, in both dark and light themes. Tested routes: `#home`, `#about`, `#projects`, `#project-detail/project-one`, `#skills`, `#experience`, `#achievements`, `#contact`, `#quick-view`, `#terminal`, `#command-palette`, `#settings`, `#boot`, `#review` and `#review/P06-01`.
+
+| Check | Result |
+| --- | --- |
+| Labels | Every visible link, button, input and switch on every route has an accessible name. |
+| Keyboard only | On all three sizes, Tab reaches each app's link, Enter opens it with focus inside the window, and Escape closes it and returns focus to the link. Tab stays inside open windows. Ctrl+K opens the palette with focus in its search. On tablet and phone, where there is no dock, Terminal is reached through the menu-bar search. |
+| Focus visibility | Links, buttons and switches show the 2 px focus ring. Text fields show their caret, and the project and palette search boxes also change to an accent border. |
+| Contrast | Text on window surfaces meets WCAG AA in both themes. Text over the wallpaper image (the hero and the desktop labels) can't be measured automatically; it was checked by eye and stays light on the dark scene. |
+| Reduced motion | With the system setting on and nothing saved, no route has a running animation, fog, autoplaying video or WebGL canvas. The intro shows its static frame. |
+| No WebGL | With every WebGL context refused, Skills and About keep their still image and show "3D unavailable" with Retry at 1440 and 390 px. No page errors. |
+| Touch | On tablet and phone, every control is at least 44 px except the ones below, which sit inside larger targets. |
+
+Fixed:
+- In light theme, Skills' "View in 3D" button had near-white text on a white button (contrast 1.1 : 1). The 3D card is dark in both themes, so its button now keeps the dark style.
+- On tablet and phone, the review card's "All tasks" link was 26 px tall. It is now 44 px.
+
+Not fixed, by design:
+- The Settings switches are 42 × 24 px, but each sits in a full-row label that toggles it.
+- The terminal prompt is 26 px tall, but a tap anywhere in the terminal focuses it.
+
+Not covered: screen readers, real touch devices, and Safari or Firefox.
+
+Owner-supplied content still showing placeholders:
+- **Identity:** name, professional title, tagline, availability and technical focus.
+- **About:** about text, education, interests and development philosophy.
+- **Links and files:** email, GitHub, LinkedIn and the résumé file are empty, so their actions stay hidden or disabled.
+- **Projects:** three project names, descriptions, problem, solution, role, features and screenshots. Repository, demo and preview-video links are empty.
+- **Skills:** the technology names and descriptions.
+- **Journey:** education, experience, internship and milestone entries, with dates and organizations.
+- **Achievements:** the achievement and certification entries.

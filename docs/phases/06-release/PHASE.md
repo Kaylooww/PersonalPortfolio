@@ -4,7 +4,7 @@ Verify the portfolio and prepare a self-contained static build.
 
 Each task owns one review slot. Implement only the ID in the current prompt. Check its heading after its acceptance check passes, report the review link, then stop. The running review index reads these headings directly.
 
-### [ ] P06-01 · Accessible interaction pass
+### [x] P06-01 · Accessible interaction pass
 
 Surface: `review-checks`
 
