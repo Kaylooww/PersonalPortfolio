@@ -65,6 +65,7 @@ export function Desktop({ surface }: { surface: Surface }) {
 
     <nav className="dock" aria-label="Application dock">{dock.map(([name, id, Icon]) =>
       <a href={id === 'github' ? profile.github || '#contact' : '#' + id} key={name}
+        {...(id === 'github' && profile.github ? { target: '_blank', rel: 'noreferrer' } : {})}
         aria-label={id === 'github' && !profile.github ? 'GitHub contact details' : name}
         aria-current={id === surface || (id === 'projects' && surface === 'project-detail') ? 'page' : undefined}>
         <span className="dock-tooltip" aria-hidden="true">{name}</span><Icon strokeWidth={1.6} /></a>)}</nav>

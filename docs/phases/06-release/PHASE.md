@@ -24,7 +24,7 @@ Copyable prompt
 Read AGENTS.md and docs/phases/06-release/PHASE.md. Implement only P06-01 (Accessible interaction pass). Use its acceptance check, report the review URL and stop after this task.
 ```
 
-### [ ] P06-02 · Static release build
+### [x] P06-02 · Static release build
 
 Surface: `review-checks`
 
