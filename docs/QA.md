@@ -52,3 +52,30 @@ Owner-supplied content still showing placeholders:
 - **Skills:** the technology names and descriptions.
 - **Journey:** education, experience, internship and milestone entries, with dates and organizations.
 - **Achievements:** the achievement and certification entries.
+
+## P06-02 · Static release build
+
+`npm run build` passes strict TypeScript and the Vite build. Output in `dist/`:
+
+| File | Size | Gzip |
+| --- | --- | --- |
+| `index.html` | 0.6 kB | 0.4 kB |
+| Main script | 293 kB | 91 kB |
+| Styles | 36 kB | 9 kB |
+| 3D viewer script, loaded only when 3D starts | 616 kB | 161 kB |
+
+The output also has the local fonts, art, icons, the GLB and the licence notices. Vite's size advisory refers to the 3D viewer script only.
+
+Served `dist/` from `/portfolio/astraos/` with a plain static file server (no rewrites) in headless Chromium:
+
+| Check | Result |
+| --- | --- |
+| Asset paths | `index.html` uses only relative paths (`./assets/…`, `./icons/…`). The source has no hard-coded external URL. |
+| Deep link | A cold load of `/portfolio/astraos/#skills` opens Skills. "View in 3D" loads the viewer script and `models/astra-core.glb` from the subfolder and draws the model. |
+| Every route | Home, About, Projects, project detail, Experience, Achievements, Contact, Quick View, Terminal, Command Palette, Settings, Startup and `#review/P06-02` each load cold. No broken image, every CSS background returns 200, the server logged no 404, and no request left the subfolder. Back works. |
+| Outbound links | Checked on a temporary copy built with sample owner values (`example.com` addresses), which was then deleted. Email opens `mailto:`. GitHub, LinkedIn, project repository and demo links open in a new tab with `rel="noreferrer"`. The résumé downloads from the subfolder. Configured links trigger no request until clicked. |
+| Release copy | With the current owner values, the site has no outbound link: the email, GitHub, LinkedIn, résumé, repository and demo actions are hidden or show "not linked yet". |
+
+Fixed: the dock's GitHub shortcut, once a profile URL is set, now opens in a new tab like the Contact links instead of replacing the portfolio.
+
+Before release, the owner supplies everything in the P06-01 inventory above. No content placeholders have been replaced yet. Publishing is a separate owner action. `README.md` documents a free GitHub Pages path and equivalent settings for Netlify, Cloudflare Pages and Vercel.

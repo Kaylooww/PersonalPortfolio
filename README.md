@@ -18,9 +18,8 @@ Open the local URL printed by Vite. These links assume its default port.
 | [Desktop](http://localhost:5173/) | Figma wallpaper, six shortcuts, three widgets, dock and local clock |
 | [Skills](http://localhost:5173/#skills) | A real GLB with pointer rotation, keyboard-accessible buttons and a still fallback |
 | [Task review](http://localhost:5173/#review) | Every task, its completion status and a link to its section |
-| [First pending task](http://localhost:5173/#review/P01-01) | Desktop polish acceptance check over the working shell |
 
-The starter includes 7 phase files and 22 individual tasks. The two Phase 00 tasks are delivered. The 20 remaining tasks have review destinations. Pending work appears in a placeholder inside the relevant section or in a review card on the desktop.
+The project has 7 phase files and 22 tasks. Each task has a review link of the form `/#review/Pxx-yy`.
 
 ## Give your agent one task
 
@@ -72,4 +71,46 @@ npm run build
 npm run preview
 ```
 
-Serve the generated `dist/` directory over HTTP. Hash routes work under a static subdirectory. All runtime assets are local. [Editable Figma desktop](https://www.figma.com/design/9Rqp0lLx6MXEG1pJWN3Mpt/AstraOS?node-id=2-3) · [Figma handoff](https://www.figma.com/design/9Rqp0lLx6MXEG1pJWN3Mpt/AstraOS?node-id=13-10001)
+`npm run build` writes a self-contained site to `dist/`. It makes no requests to other sites: fonts, art, the 3D model and the scripts are all bundled. Asset paths are relative (`base: './'` in `vite.config.ts`), so the same `dist/` works at a domain root or in any subfolder, for example `https://<user>.github.io/<repo>/`. Addresses use `#` routes, so a deep link such as `/#skills` needs no server rewrite rule.
+
+## Before release
+
+Replace the bracketed placeholders in `src/content/` with your own details (see the inventory in `docs/QA.md`). Set `email`, `github`, `linkedIn` and `resume` in `src/content/portfolio.ts`, and each project's `repository` and `demo`. Empty values hide their buttons. Place the résumé and any project images or videos under `public/`.
+
+## Free hosting: GitHub Pages
+
+Publishing is your decision; nothing in this repository publishes on its own. GitHub Pages is free for public repositories and needs no card.
+
+1. In the repository on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Add the workflow below as `.github/workflows/pages.yml` and push it to `main`. Each push to `main` then builds and publishes `dist/`.
+
+```yaml
+name: Pages
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+```
+
+Other free static hosts work the same way: Netlify, Cloudflare Pages and Vercel all accept `npm run build` as the build command and `dist` as the output folder.
+
+[Editable Figma desktop](https://www.figma.com/design/9Rqp0lLx6MXEG1pJWN3Mpt/AstraOS?node-id=2-3) · [Figma handoff](https://www.figma.com/design/9Rqp0lLx6MXEG1pJWN3Mpt/AstraOS?node-id=13-10001)
