@@ -15,7 +15,9 @@ export function About({ children }: { children: ReactNode }) {
       <dl className="about-facts">{facts.map(([label, value]) => value && <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       {profile.resume && <a className="primary" href={asset(profile.resume)} download>Download résumé <ArrowDown size={15} /></a>}
     </div>
-    <CorePreview className="about-sculpture" model="models/profile-sculpture.glb" poster="art/profile-sculpture.webp"
-      name="Profile sculpture" alt="Five stacked lavender ribbons rising in a single wave, from deep violet to pale lilac." />
+    {profile.photo
+      ? <figure className="about-photo"><img src={asset(profile.photo)} alt={'Portrait of ' + profile.name} width={760} height={950} /></figure>
+      : <CorePreview className="about-sculpture" model="models/profile-sculpture.glb" poster="art/profile-sculpture.webp"
+        name="Profile sculpture" alt="Five stacked lavender ribbons rising in a single wave, from deep violet to pale lilac." />}
   </div>
 }

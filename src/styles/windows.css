@@ -36,8 +36,11 @@
 .about-facts dt {font:500 12px var(--mono);color:var(--accent);}.about-facts dd {margin:8px 0 0;font-size:15px;font-weight:500;line-height:1.5;}.about-text .primary {margin-bottom:24px;}
 .about-sculpture {margin:0;background:var(--surface);border-color:#393c50;}.about-sculpture .model-stage {height:350px;background:var(--surface);}.about-sculpture .model-stage::before {bottom:20%;}
 .about-sculpture .model-poster {animation:sculpture-float 8s ease-in-out infinite;}
+/* Owner portrait: a cut-out photo standing on the card's lower edge over a soft lavender glow. */
+.about-photo {margin:0;height:430px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;border:1px solid var(--border);border-radius:14px;background:radial-gradient(ellipse 70% 55% at 50% 62%,#8f7fe655 0%,#8f7fe61a 45%,transparent 75%),var(--surface);}
+.about-photo img {height:94%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;}
 @keyframes sculpture-float {0%,100% {transform:translateY(2px) rotate(2deg);} 50% {transform:translateY(-3px) rotate(-2deg);}}
-@media(max-width:850px) {.about-layout {grid-template-columns:1fr;}.about-intro {font-size:20px;}.about-sculpture .model-stage {height:260px;}}
+@media(max-width:850px) {.about-layout {grid-template-columns:1fr;}.about-intro {font-size:20px;}.about-sculpture .model-stage {height:260px;}.about-photo {height:360px;}}
 /* Projects: search, Featured / All / category lists and cards, after the Figma Projects window. */
 .projects {margin-bottom:16px;}
 .projects-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-bottom:22px;}.projects-head .section-heading {margin:0;}
