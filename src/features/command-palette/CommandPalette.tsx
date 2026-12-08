@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { BriefcaseBusiness, CornerDownLeft, Download, Folder, FolderCode, Layers3, Mail, Menu, Search, Send, SquareTerminal, Trophy } from 'lucide-react'
 import { asset } from '../../content/sections'
 import { projects } from '../../content/projects'
-import { email, resume } from '../contact/Contact'
+import { email, resume } from '../contact/links'
 
 type Icon = ComponentType<{ size?: number; strokeWidth?: number }>
 interface Item { id: string; label: string; icon: Icon; go: () => void; keywords?: string }
